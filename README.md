@@ -52,3 +52,62 @@ flowchart TD
         P --> Q[Push to Container Registry]
         Q -->|Zero-Downtime Deployment| M
     end
+---------------------------------------------------------------------------------------------------
+    
+⚙️ Technical Deep Dive
+
+1. Infrastructure as Code (AWS & Terraform)
+
+Directory: /part1/
+VPC Architecture: Architected a custom Amazon Virtual Private Cloud (VPC) with segregated CIDR block allocation (10.0.0.0/16), ensuring deterministic network routing and logical isolation.
+Ingress/Egress Perimeter: Configured AWS Security Groups restricting SSH access strictly to authorized administrative keypairs while routing web traffic across HTTP (80) and HTTPS (443).
+Automated Teardown/Spin-up: Complete environment recreation is achievable via a single terraform apply or terraform destroy command.
+2. Idempotent Systems Hardening (Ansible)
+
+Directory: /part2/
+Automated Base-Lining: Replaced manual runbooks with idempotent Ansible playbooks (dockersetup.yml) ensuring identical server state regardless of initial OS conditions.
+Security Hardening: Enforces non-root user execution policies for container engines and manages secure socket bindings for daemon processes.
+Inventory Management: Centralized target host management (inventory.ini) supporting dynamic scaling across staging and production clusters.
+3. Application Containerization (Docker)
+
+Directory: /part3/
+Lightweight Microservice: Encapsulated Python Flask service inside an optimized Linux Alpine base image to minimize attack surface and image transfer latency.
+Dependency Isolation: Strict package pinning in requirements.txt to eliminate supply-chain vulnerabilities and runtime environment drift.
+4. Continuous Integration & Continuous Deployment (Azure Pipelines)
+
+Directory: /part4/
+Automated CI/CD Trigger: Automated pipeline invocation triggered on code changes committed to the main branch.
+Automated Verification: The pipeline validates dependencies, compiles container assets, pushes immutable tags to the container registry, and orchestrates live host restarts.
+Execution Verification: Real-world pipeline execution proofs and container uptime verifications are documented in /part4/Screenshot (1020).png and /part4/Screenshot (1021).png.
+ ---------------------------------------------------------------------------------------
+📂 Repository File Structure
+├── README.md                                                       # Enterprise documentation & architecture
+├── Enterprise-Cloud-Infrastructure-Architecture-Presentation.pdf   # Executive architecture slide deck (8 slides)
+├── Enterprise-Cloud-Infrastructure-Architecture-Report.pdf         # 16-page technical specification report
+├── part1/
+│   └── main.tf                                                     # Terraform AWS VPC & infrastructure code
+├── part2/
+│   ├── dockersetup.yml                                             # Ansible automated host hardening playbook
+│   ├── inventory.ini                                               # Target infrastructure host mapping
+│   └── Readme.md                                                   # Playbook execution runbook
+├── part3/
+│   ├── Dockerfile                                                  # Microservice container definition
+│   ├── app.py                                                      # Application backend service
+│   ├── requirements.txt                                            # Pinned package dependencies
+│   └── deploy_docker.yml                                           # Deployment orchestration playbook
+└── part4/
+    ├── azurepipelines.yml                                          # Azure DevOps CI/CD pipeline definition
+    ├── Screenshot (1020).png                                       # Verified pipeline execution proof
+    └── Screenshot (1021).png                                       # Cloud deployment validation proof
+
+📑 Project Artifacts & Executive Deliverables
+
+📄 16-Page Technical Engineering Report: Complete documentation of subnetting, routing tables, cloud security groups, and automation logs.
+📊 Executive Presentation Deck: Concise slide deck outlining the technical pipeline and cloud deployment topology.
+👥 Engineering Team & Authorship
+
+Sai Charan — Lead Systems & Cloud Architect (Student ID: 20041614)
+Mahesh Tata Rao Gundra (Student ID: 20031107)
+Nazneen (Student ID: 20035676)
+Sagi Tharun (Student ID: 20028465)
+Faculty of Computing & Information Systems · Cloud Systems Architecture

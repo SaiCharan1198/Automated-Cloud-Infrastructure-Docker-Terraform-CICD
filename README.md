@@ -59,27 +59,27 @@ flowchart TD
 ## ⚙️ Technical Deep Dive
 
 ### 1. Infrastructure as Code (AWS & Terraform)
-* **Directory:** `/part1/`
+* **Directory:** `/terraform/`
 * **VPC Architecture:** Architected a custom Amazon Virtual Private Cloud (VPC) with segregated CIDR block allocation (`10.0.0.0/16`), ensuring deterministic network routing and logical isolation.
 * **Ingress/Egress Perimeter:** Configured AWS Security Groups restricting SSH access strictly to authorized administrative keypairs while routing web traffic across HTTP (80) and HTTPS (443).
 * **Automated Teardown/Spin-up:** Complete environment recreation is achievable via a single `terraform apply` or `terraform destroy` command.
 
 ### 2. Idempotent Systems Hardening (Ansible)
-* **Directory:** `/part2/`
+* **Directory:** `/ansible/`
 * **Automated Base-Lining:** Replaced manual runbooks with idempotent Ansible playbooks (`dockersetup.yml`) ensuring identical server state regardless of initial OS conditions.
 * **Security Hardening:** Enforces non-root user execution policies for container engines and manages secure socket bindings for daemon processes.
 * **Inventory Management:** Centralized target host management (`inventory.ini`) supporting dynamic scaling across staging and production clusters.
 
 ### 3. Application Containerization (Docker)
-* **Directory:** `/part3/`
+* **Directory:** `/docker/`
 * **Lightweight Microservice:** Encapsulated Python Flask service inside an optimized Linux Alpine base image to minimize attack surface and image transfer latency.
 * **Dependency Isolation:** Strict package pinning in `requirements.txt` to eliminate supply-chain vulnerabilities and runtime environment drift.
 
 ### 4. Continuous Integration & Continuous Deployment (Azure Pipelines)
-* **Directory:** `/part4/`
+* **Directory:** `/cicd-pipeline/`
 * **Automated CI/CD Trigger:** Automated pipeline invocation triggered on code changes committed to the `main` branch.
 * **Automated Verification:** The pipeline validates dependencies, compiles container assets, pushes immutable tags to the container registry, and orchestrates live host restarts.
-* **Execution Verification:** Real-world pipeline execution proofs and container uptime verifications are documented in `/part4/Screenshot (1020).png` and `/part4/Screenshot (1021).png`.
+* **Execution Verification:** Real-world pipeline execution proofs and container uptime verifications are documented with screenshots in the `/cicd-pipeline/` folder.
 
 ---
 
@@ -89,18 +89,18 @@ flowchart TD
 ├── README.md                                                       # Enterprise documentation & architecture
 ├── Enterprise-Cloud-Infrastructure-Architecture-Presentation.pdf   # Executive architecture slide deck (8 slides)
 ├── Enterprise-Cloud-Infrastructure-Architecture-Report.pdf         # 16-page technical specification report
-├── part1/
+├── terraform/
 │   └── main.tf                                                     # Terraform AWS VPC & infrastructure code
-├── part2/
+├── ansible/
 │   ├── dockersetup.yml                                             # Ansible automated host hardening playbook
 │   ├── inventory.ini                                               # Target infrastructure host mapping
 │   └── Readme.md                                                   # Playbook execution runbook
-├── part3/
+├── docker/
 │   ├── Dockerfile                                                  # Microservice container definition
 │   ├── app.py                                                      # Application backend service
 │   ├── requirements.txt                                            # Pinned package dependencies
 │   └── deploy_docker.yml                                           # Deployment orchestration playbook
-└── part4/
+└── cicd-pipeline/
     ├── azurepipelines.yml                                          # Azure DevOps CI/CD pipeline definition
     ├── Screenshot (1020).png                                       # Verified pipeline execution proof
     └── Screenshot (1021).png                                       # Cloud deployment validation proof

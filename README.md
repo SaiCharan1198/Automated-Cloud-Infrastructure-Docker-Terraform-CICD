@@ -112,7 +112,15 @@ flowchart TD
 
 * 📄 **[16-Page Technical Engineering Report](./Enterprise-Cloud-Infrastructure-Architecture-Report.pdf):** Complete documentation of subnetting, routing tables, cloud security groups, and automation logs.
 * 📊 **[Executive Presentation Deck](./Enterprise-Cloud-Infrastructure-Architecture-Presentation.pdf):** Concise slide deck outlining the technical pipeline and cloud deployment topology.
+---
 
+## 📸 Deployment Verification & Live Proof
+
+### Azure DevOps CI/CD Pipeline Execution
+![Azure Pipeline Execution](./cicd-pipeline/Screenshot%20(1020).png)
+
+### Docker Host Verification on AWS
+![Docker Host Verification](./cicd-pipeline/Screenshot%20(1021).png)
 ---
 
 ## 👥 Engineering Team & Authorship
